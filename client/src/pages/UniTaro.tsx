@@ -31,27 +31,27 @@ export default function UniTaro() {
   const galleryImages = [
     {
       src: "https://www.notion.so/image/attachment%3A7535bce3-5f8a-4ee2-983c-7277cfa06952%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C2.png?table=block&id=3c953279-2277-805d-b9bf-f2d055355146&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "타로 교육 프로그램",
+      title: "유니타로 사진1",
     },
     {
       src: "https://www.notion.so/image/attachment%3A72d4a700-7556-4d39-bf94-a2b01eeebf6e%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C3.png?table=block&id=3c953279-2277-80b3-975c-c47dd7270033&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "학생 커뮤니티 활동",
+      title: "유니타로 사진2",
     },
     {
       src: "https://www.notion.so/image/attachment%3Aa9cea4b8-ed16-42e5-a9dc-c8d4a9566eaa%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C4.png?table=block&id=3c953279-2277-8078-a26f-fb7f6f9cb0c2&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "타로 카드 소개",
+      title: "유니타로 사진3",
     },
     {
       src: "https://www.notion.so/image/attachment%3A96fe6268-ff0e-4707-bccc-00fa2b728fd3%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C1.png?table=block&id=3c953279-2277-805c-9cb9-e9f12db64815&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "심리 상담 세션",
+      title: "유니타로 사진4",
     },
     {
       src: "https://www.notion.so/image/attachment%3A2303e317-9547-4e2d-b21e-f99a7da3c6c6%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C6.jpg?table=block&id=3c953279-2277-8007-93b7-e50abebcbcd1&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "협업 대학 활동",
+      title: "유니타로 사진5",
     },
     {
       src: "https://www.notion.so/image/attachment%3A2e4bc20f-12d6-492c-9036-88bfd940708e%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C6.png?table=block&id=3c953279-2277-80e4-bdb9-d08e60c7c0e4&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "프로그램 참여자",
+      title: "유니타로 사진6",
     },
   ];
 
@@ -137,8 +137,8 @@ export default function UniTaro() {
           >
             홍카페는 타로 상담이 사회적 고립을 겪는 분들에게 자신의 이야기를 꺼내고<br />
             감정을 표현할 수 있는 하나의 창구가 될 수 있다고 생각합니다.<br />
-            이를 바탕으로 대학 내 심리·상담·복지 등 관련 학과 및 학생 동아리와의<br />
-            협업을 통해 타로 상담의 긍정적인 가치를 확산합니다.
+            이를 바탕으로 대학 내 타로 활동은 물론 타로 교육·스터디·모임 등 다양한 활동과<br />
+            협업하며 타로 상담의 긍정적인 가치를 확산합니다.
           </p>
 
           {/* CTA Button */}
@@ -210,7 +210,7 @@ export default function UniTaro() {
                 lineHeight: 1.8
               }}
             >
-              대학 내 타로 교육 및 커뮤니티 지원 프로그램
+              대학부터 타로 교육·스터디·모임까지 함께하는 타로 활동 지원 프로그램
             </p>
           </div>
 
@@ -234,11 +234,99 @@ export default function UniTaro() {
                   margin: 0
                 }}
               >
-                <li style={{ fontSize: '13px', color: 'rgba(255,255,255,.7)', marginBottom: '8px' }}>• 대학 심리·상담·복지 관련 학과</li>
-                <li style={{ fontSize: '13px', color: 'rgba(255,255,255,.7)', marginBottom: '8px' }}>• 학생 동아리 및 커뮤니티</li>
-                <li style={{ fontSize: '13px', color: 'rgba(255,255,255,.7)' }}>• 타로 교육 및 상담 관심층</li>
+                <li style={{ fontSize: '13px', color: 'rgba(255,255,255,.7)', marginBottom: '8px' }}>• 대학 타로 동아리 및 학생 커뮤니티</li>
+                <li style={{ fontSize: '13px', color: 'rgba(255,255,255,.7)', marginBottom: '8px' }}>• 타로 교육 및 스터디 활동</li>
+                <li style={{ fontSize: '13px', color: 'rgba(255,255,255,.7)' }}>• 타로 모임 및 커뮤니티</li>
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Activity Types Section */}
+      <section
+        className="unitaro-activity-section"
+        style={{
+          padding: '80px 40px',
+          background: '#FFFFFF'
+        }}
+      >
+        <div style={{ maxWidth: '1080px', margin: '0 auto' }}>
+          <div
+            style={{
+              fontSize: '9.5px',
+              letterSpacing: '2px',
+              textTransform: 'uppercase',
+              color: '#C8A97A',
+              marginBottom: '16px'
+            }}
+          >
+            Who We Support
+          </div>
+          <h2
+            style={{
+              fontFamily: "'Noto Serif KR', serif",
+              fontSize: 'clamp(28px, 3.5vw, 48px)',
+              fontWeight: 300,
+              lineHeight: 1.3,
+              marginBottom: '18px',
+              color: '#0E0E0E'
+            }}
+          >
+            함께할 수 있는<br />
+            <strong style={{ fontWeight: 600 }}>타로 활동</strong>
+          </h2>
+          <p
+            style={{
+              fontSize: '14px',
+              color: 'rgba(14,14,14,.58)',
+              lineHeight: 1.8,
+              marginBottom: '44px'
+            }}
+          >
+            대학뿐 아니라 타로 교육, 스터디, 모임 등 타로를 배우고 나누는 다양한 활동과 함께합니다.
+          </p>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(4, 1fr)',
+              gap: '16px'
+            }}
+          >
+            {[
+              { label: '01', title: '대학 타로 활동', desc: '대학 내 타로 동아리와 학생 커뮤니티' },
+              { label: '02', title: '타로 교육', desc: '타로를 배우고 경험하는 교육 활동' },
+              { label: '03', title: '타로 스터디', desc: '함께 공부하고 리딩 경험을 나누는 스터디' },
+              { label: '04', title: '타로 모임', desc: '타로를 매개로 교류하는 모임과 커뮤니티' }
+            ].map((item) => (
+              <div
+                key={item.label}
+                style={{
+                  borderTop: '1px solid #C8A97A',
+                  padding: '22px 18px 20px',
+                  background: '#FAFAF8',
+                  minHeight: '156px'
+                }}
+              >
+                <span
+                  style={{
+                    display: 'block',
+                    fontSize: '10px',
+                    letterSpacing: '1.2px',
+                    color: '#C8A97A',
+                    marginBottom: '24px'
+                  }}
+                >
+                  {item.label}
+                </span>
+                <h3 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '10px', color: '#0E0E0E' }}>
+                  {item.title}
+                </h3>
+                <p style={{ fontSize: '13px', lineHeight: 1.65, color: 'rgba(14,14,14,.58)', margin: 0 }}>
+                  {item.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -298,10 +386,10 @@ export default function UniTaro() {
               },
               {
                 title: '🤝 커뮤니티',
-                desc: '학생 동아리 및 네트워크 지원'
+                desc: '대학·스터디·모임 등 커뮤니티 활동 지원'
               },
               {
-                title: '💡 심리 상담',
+                title: '💡 상담사 연계',
                 desc: '전문 상담사와의 협업 기회'
               }
             ].map((item, idx) => (
@@ -544,7 +632,7 @@ export default function UniTaro() {
               lineHeight: 1.8
             }}
           >
-            함께할 관련 학과 및 동아리를 모집합니다.
+            대학, 타로 교육·스터디·모임 등 다양한 타로 활동과의 협업을 기다립니다.
           </p>
           <a
             href="https://forms.gle/RamLCbA7SbhehbUw8"

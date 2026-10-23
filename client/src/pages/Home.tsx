@@ -288,7 +288,7 @@ export default function Home() {
                 num: 'Program 02',
                 icon: '🎓',
                 name: '유니타로',
-                desc: '대학 내 타로 교육 및 커뮤니티 지원',
+                desc: '대학·교육·스터디·모임 등 타로 활동 지원',
                 link: '/unitaro'
               },
               {

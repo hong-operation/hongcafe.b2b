@@ -14,7 +14,7 @@ import {
 
 const programs = [
   { num: "Program 01", icon: "🤝", name: "파트너십", desc: "파트너십을 통한 새로운 기회", link: "/partnership" },
-  { num: "Program 02", icon: "🎓", name: "유니타로", desc: "대학 내 타로 교육 및 커뮤니티 지원", link: "/unitaro" },
+  { num: "Program 02", icon: "🎓", name: "유니타로", desc: "대학·교육·스터디·모임 등 타로 활동 지원", link: "/unitaro" },
   { num: "Program 03", icon: "💼", name: "상담사 모집", desc: "전문 상담사 모집 및 운영 지원", link: "/recruit" },
 ];
 
