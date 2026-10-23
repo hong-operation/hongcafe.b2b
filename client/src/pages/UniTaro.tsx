@@ -137,7 +137,7 @@ export default function UniTaro() {
           >
             홍카페는 타로 상담이 사회적 고립을 겪는 분들에게 자신의 이야기를 꺼내고<br />
             감정을 표현할 수 있는 하나의 창구가 될 수 있다고 생각합니다.<br />
-            이를 바탕으로 대학 내 타로 활동은 물론 타로 교육·스터디·모임 등 다양한 활동과<br />
+            이를 바탕으로 대학 동아리·타로 교육·스터디·모임 등 다양한 활동과<br />
             협업하며 타로 상담의 긍정적인 가치를 확산합니다.
           </p>
 
@@ -210,7 +210,7 @@ export default function UniTaro() {
                 lineHeight: 1.8
               }}
             >
-              대학부터 타로 교육·스터디·모임까지 함께하는 타로 활동 지원 프로그램
+              대학 동아리, 타로 교육·스터디·모임 등 커뮤니티 지원 프로그램
             </p>
           </div>
 
@@ -273,8 +273,8 @@ export default function UniTaro() {
               color: '#0E0E0E'
             }}
           >
-            함께할 수 있는<br />
-            <strong style={{ fontWeight: 600 }}>타로 활동</strong>
+            유니타로를<br />
+            <strong style={{ fontWeight: 600 }}>지원하는 분야</strong>
           </h2>
           <p
             style={{
@@ -284,7 +284,7 @@ export default function UniTaro() {
               marginBottom: '44px'
             }}
           >
-            대학뿐 아니라 타로 교육, 스터디, 모임 등 타로를 배우고 나누는 다양한 활동과 함께합니다.
+            대학, 타로 교육, 스터디, 모임 등 타로를 배우고 나누는 다양한 활동과 함께합니다.
           </p>
           <div
             style={{
