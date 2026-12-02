@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Info } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { MobileCard, MobileEyebrow, MobileLead, MobileMain, MobileSection, MobileTitle } from "../MobileUI";
@@ -28,7 +29,27 @@ export default function MobileUniTaro() {
       ["04", "타로 모임", "타로를 매개로 소통하고 교류하는 커뮤니티 활동"],
     ].map(([num,title,desc]) => <MobileCard key={num}><span className="m-small-label">{num}</span><h3>{title}</h3><p className="m-card-desc">{desc}</p></MobileCard>)}</div></MobileSection>
 
-    <MobileSection tone="soft"><MobileEyebrow>What We Provide</MobileEyebrow><MobileTitle>유니타로가 <strong>제공하는 것</strong></MobileTitle><div className="m-stack">{[["👤","담당 매니저의 1:1 관리","담당 매니저와의 지속적인 소통을 통해 원활한 활동을 지원합니다."],["📦","운세 활동 물품 지원","활동 목적과 특성에 맞는 다양한 운세 관련 물품을 지원합니다."],["📋","활동 콘텐츠 및 운영 방향 지원","지속적이고 안정적인 활동을 위해 콘텐츠 기획 및 운영 방향을 함께 고민합니다."]].map(([icon,title,desc])=><MobileCard className="m-inline-card" key={title}><span className="m-icon" aria-hidden="true">{icon}</span><div style={{ minWidth: 0, overflowWrap: 'break-word' }}><h3>{title}</h3><p>{desc}</p></div></MobileCard>)}</div><p style={{ margin: '24px 0 0', textAlign: 'center', fontSize: '13.5px', lineHeight: 1.75, color: '#605D57', wordBreak: 'keep-all', overflowWrap: 'break-word' }}>이 외에도 자세한 사항은 담당 매니저에게 문의해 주세요.</p></MobileSection>
+    <MobileSection tone="soft"><MobileEyebrow>What We Provide</MobileEyebrow><MobileTitle>유니타로가 <strong>제공하는 것</strong></MobileTitle><div className="m-stack">{[["👤","담당 매니저의 1:1 관리","담당 매니저와의 지속적인 소통을 통해 원활한 활동을 지원합니다."],["📦","운세 활동 물품 지원","활동 목적과 특성에 맞는 다양한 운세 관련 물품을 지원합니다."],["📋","활동 콘텐츠 및 운영 방향 지원","지속적이고 안정적인 활동을 위해 콘텐츠 기획 및 운영 방향을 함께 고민합니다."]].map(([icon,title,desc])=><MobileCard className="m-inline-card" key={title}><span className="m-icon" aria-hidden="true">{icon}</span><div style={{ minWidth: 0, overflowWrap: 'break-word' }}><h3>{title}</h3><p>{desc}</p></div></MobileCard>)}</div>
+      <aside
+        aria-label="유니타로 지원 안내"
+        style={{
+          display: 'flex', alignItems: 'center', gap: '12px',
+          marginTop: '24px', padding: '16px',
+          background: '#F8F7F4', border: '1px solid #D9D3C8',
+          borderRadius: '2px', textAlign: 'left'
+        }}
+      >
+        <Info size={22} strokeWidth={1.6} aria-hidden="true" style={{ color: '#A68A60', flexShrink: 0 }} />
+        <div style={{ minWidth: 0, flex: 1, wordBreak: 'keep-all', overflowWrap: 'break-word' }}>
+          <h3 style={{ margin: '0 0 4px', fontSize: '15px', fontWeight: 600, lineHeight: 1.5, color: '#1F2328' }}>
+            유니타로 지원 안내
+          </h3>
+          <p style={{ margin: 0, fontSize: '15px', fontWeight: 400, lineHeight: 1.7, color: '#514C44' }}>
+            세부 지원 내용은 담당 매니저를 통해 안내받으실 수 있습니다.
+          </p>
+        </div>
+      </aside>
+    </MobileSection>
 
     <MobileSection><MobileEyebrow>Collaboration Cases</MobileEyebrow><MobileTitle>협업 <strong>사례</strong></MobileTitle><div className="m-gallery-grid">{gallery.map(([src,title])=><button type="button" className="m-gallery-card" onClick={() => setPreview({ src, title })} key={src} aria-label={`${title} 크게 보기`}><img src={src} alt={title} loading="lazy" /></button>)}</div></MobileSection>
 
