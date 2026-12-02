@@ -273,7 +273,7 @@ export default function UniTaro() {
               color: '#0E0E0E'
             }}
           >
-            유니타로를<br />
+            유니타로가<br />
             <strong style={{ fontWeight: 600 }}>지원하는 분야</strong>
           </h2>
           <p
@@ -294,10 +294,10 @@ export default function UniTaro() {
             }}
           >
             {[
-              { label: '01', title: '대학 타로 활동', desc: '대학 내 타로 동아리와 학생 커뮤니티' },
-              { label: '02', title: '타로 교육', desc: '타로를 배우고 경험하는 교육 활동' },
-              { label: '03', title: '타로 스터디', desc: '함께 공부하고 리딩 경험을 나누는 스터디' },
-              { label: '04', title: '타로 모임', desc: '타로를 매개로 교류하는 모임과 커뮤니티' }
+              { label: '01', title: '대학 타로 활동', desc: '대학 내 타로 동아리 및 학생 커뮤니티 활동' },
+              { label: '02', title: '타로 교육', desc: '타로 이론과 실습을 중심으로 하는 교육 활동' },
+              { label: '03', title: '타로 스터디', desc: '타로 학습과 리딩 경험을 공유하는 스터디 활동' },
+              { label: '04', title: '타로 모임', desc: '타로를 매개로 소통하고 교류하는 커뮤니티 활동' }
             ].map((item) => (
               <div
                 key={item.label}
@@ -381,16 +381,16 @@ export default function UniTaro() {
           >
             {[
               {
-                title: '📚 타로 교육',
-                desc: '체계적인 타로 이론 및 실습 교육'
+                title: '👤 담당 매니저의 1:1 관리',
+                desc: '담당 매니저와의 지속적인 소통을 통해 원활한 활동을 지원합니다.'
               },
               {
-                title: '🤝 커뮤니티',
-                desc: '대학·스터디·모임 등 커뮤니티 활동 지원'
+                title: '📦 운세 활동 물품 지원',
+                desc: '활동 목적과 특성에 맞는 다양한 운세 관련 물품을 지원합니다.'
               },
               {
-                title: '💡 상담사 연계',
-                desc: '전문 상담사와의 협업 기회'
+                title: '📋 활동 콘텐츠 및 운영 방향 지원',
+                desc: '지속적이고 안정적인 활동을 위해 콘텐츠 기획 및 운영 방향을 함께 고민합니다.'
               }
             ].map((item, idx) => (
               <div
@@ -418,7 +418,9 @@ export default function UniTaro() {
                     fontSize: '16px',
                     fontWeight: 600,
                     color: '#0E0E0E',
-                    marginBottom: '12px'
+                    marginBottom: '12px',
+                    wordBreak: 'keep-all',
+                    overflowWrap: 'break-word'
                   }}
                 >
                   {item.title}
@@ -427,7 +429,9 @@ export default function UniTaro() {
                   style={{
                     fontSize: '14px',
                     color: 'rgba(14,14,14,.6)',
-                    lineHeight: 1.6
+                    lineHeight: 1.6,
+                    wordBreak: 'keep-all',
+                    overflowWrap: 'break-word'
                   }}
                 >
                   {item.desc}
@@ -435,6 +439,9 @@ export default function UniTaro() {
               </div>
             ))}
           </div>
+          <p style={{ margin: '28px 0 0', textAlign: 'center', fontSize: '14px', lineHeight: 1.8, color: '#605D57', wordBreak: 'keep-all', overflowWrap: 'break-word' }}>
+            이 외에도 자세한 사항은 담당 매니저에게 문의해 주세요.
+          </p>
         </div>
       </section>
 

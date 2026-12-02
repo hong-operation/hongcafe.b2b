@@ -21,14 +21,14 @@ export default function MobileUniTaro() {
       <MobileCard className="m-overview-card"><span className="m-small-label">PROGRAM OVERVIEW</span><h3>유니타로</h3><p>대학 동아리, 타로 교육·스터디·모임 등 커뮤니티 지원 프로그램</p><div className="m-divider" /><span className="m-small-label">TARGET</span><ul className="m-clean-list"><li>대학 타로 동아리 및 학생 커뮤니티</li><li>타로 교육 및 스터디 활동</li><li>타로 모임 및 커뮤니티</li></ul></MobileCard>
     </MobileSection>
 
-    <MobileSection><MobileEyebrow>Who We Support</MobileEyebrow><MobileTitle>유니타로를 <strong>지원하는 분야</strong></MobileTitle><MobileLead>대학, 타로 교육, 스터디, 모임 등 타로를 배우고 나누는 다양한 활동과 함께합니다.</MobileLead><div className="m-stack">{[
-      ["01", "대학 타로 활동", "대학 내 타로 동아리와 학생 커뮤니티"],
-      ["02", "타로 교육", "타로를 배우고 경험하는 교육 활동"],
-      ["03", "타로 스터디", "함께 공부하고 리딩 경험을 나누는 스터디"],
-      ["04", "타로 모임", "타로를 매개로 교류하는 모임과 커뮤니티"],
+    <MobileSection><MobileEyebrow>Who We Support</MobileEyebrow><MobileTitle>유니타로가 <strong>지원하는 분야</strong></MobileTitle><MobileLead>대학, 타로 교육, 스터디, 모임 등 타로를 배우고 나누는 다양한 활동과 함께합니다.</MobileLead><div className="m-stack">{[
+      ["01", "대학 타로 활동", "대학 내 타로 동아리 및 학생 커뮤니티 활동"],
+      ["02", "타로 교육", "타로 이론과 실습을 중심으로 하는 교육 활동"],
+      ["03", "타로 스터디", "타로 학습과 리딩 경험을 공유하는 스터디 활동"],
+      ["04", "타로 모임", "타로를 매개로 소통하고 교류하는 커뮤니티 활동"],
     ].map(([num,title,desc]) => <MobileCard key={num}><span className="m-small-label">{num}</span><h3>{title}</h3><p className="m-card-desc">{desc}</p></MobileCard>)}</div></MobileSection>
 
-    <MobileSection tone="soft"><MobileEyebrow>What We Provide</MobileEyebrow><MobileTitle>유니타로가 <strong>제공하는 것</strong></MobileTitle><div className="m-stack">{[["📚","타로 교육","체계적인 타로 이론 및 실습 교육"],["🤝","커뮤니티","대학·스터디·모임 등 커뮤니티 활동 지원"],["💡","상담사 연계","전문 상담사와의 협업 기회"]].map(([icon,title,desc])=><MobileCard className="m-inline-card" key={title}><span className="m-icon">{icon}</span><div><h3>{title}</h3><p>{desc}</p></div></MobileCard>)}</div></MobileSection>
+    <MobileSection tone="soft"><MobileEyebrow>What We Provide</MobileEyebrow><MobileTitle>유니타로가 <strong>제공하는 것</strong></MobileTitle><div className="m-stack">{[["👤","담당 매니저의 1:1 관리","담당 매니저와의 지속적인 소통을 통해 원활한 활동을 지원합니다."],["📦","운세 활동 물품 지원","활동 목적과 특성에 맞는 다양한 운세 관련 물품을 지원합니다."],["📋","활동 콘텐츠 및 운영 방향 지원","지속적이고 안정적인 활동을 위해 콘텐츠 기획 및 운영 방향을 함께 고민합니다."]].map(([icon,title,desc])=><MobileCard className="m-inline-card" key={title}><span className="m-icon" aria-hidden="true">{icon}</span><div style={{ minWidth: 0, overflowWrap: 'break-word' }}><h3>{title}</h3><p>{desc}</p></div></MobileCard>)}</div><p style={{ margin: '24px 0 0', textAlign: 'center', fontSize: '13.5px', lineHeight: 1.75, color: '#605D57', wordBreak: 'keep-all', overflowWrap: 'break-word' }}>이 외에도 자세한 사항은 담당 매니저에게 문의해 주세요.</p></MobileSection>
 
     <MobileSection><MobileEyebrow>Collaboration Cases</MobileEyebrow><MobileTitle>협업 <strong>사례</strong></MobileTitle><div className="m-gallery-grid">{gallery.map(([src,title])=><button type="button" className="m-gallery-card" onClick={() => setPreview({ src, title })} key={src} aria-label={`${title} 크게 보기`}><img src={src} alt={title} loading="lazy" /></button>)}</div></MobileSection>
 
