@@ -1,4 +1,6 @@
 import { useState, useRef, useEffect } from "react";
+import UniTaroCarousel from "@/components/UniTaroCarousel";
+import { unitaroGalleryImages as galleryImages } from "@/lib/unitaroGallery";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { X, ChevronLeft, ChevronRight, Info } from "lucide-react";
@@ -26,34 +28,37 @@ export default function UniTaro() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const desktopPreviewOpen = !isMobile && selectedImageIdx !== null;
+  useEffect(() => {
+    if (!desktopPreviewOpen) return;
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const overflow = body.style.overflow;
+    const paddingRight = body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${parseFloat(getComputedStyle(body).paddingRight) + scrollbarWidth}px`;
+    }
+    body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedImageIdx(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      body.style.overflow = overflow;
+      body.style.paddingRight = paddingRight;
+      window.scrollTo(0, scrollY);
+    };
+  }, [desktopPreviewOpen]);
+
+  useEffect(() => {
+    if (isMobile) setSelectedImageIdx(null);
+  }, [isMobile]);
+
   if (isMobile) return <MobileUniTaro />;
 
-  const galleryImages = [
-    {
-      src: "https://www.notion.so/image/attachment%3A7535bce3-5f8a-4ee2-983c-7277cfa06952%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C2.png?table=block&id=3c953279-2277-805d-b9bf-f2d055355146&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "유니타로 사진1",
-    },
-    {
-      src: "https://www.notion.so/image/attachment%3A72d4a700-7556-4d39-bf94-a2b01eeebf6e%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C3.png?table=block&id=3c953279-2277-80b3-975c-c47dd7270033&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "유니타로 사진2",
-    },
-    {
-      src: "https://www.notion.so/image/attachment%3Aa9cea4b8-ed16-42e5-a9dc-c8d4a9566eaa%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C4.png?table=block&id=3c953279-2277-8078-a26f-fb7f6f9cb0c2&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "유니타로 사진3",
-    },
-    {
-      src: "https://www.notion.so/image/attachment%3A96fe6268-ff0e-4707-bccc-00fa2b728fd3%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C1.png?table=block&id=3c953279-2277-805c-9cb9-e9f12db64815&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "유니타로 사진4",
-    },
-    {
-      src: "https://www.notion.so/image/attachment%3A2303e317-9547-4e2d-b21e-f99a7da3c6c6%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C6.jpg?table=block&id=3c953279-2277-8007-93b7-e50abebcbcd1&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "유니타로 사진5",
-    },
-    {
-      src: "https://www.notion.so/image/attachment%3A2e4bc20f-12d6-492c-9036-88bfd940708e%3A%EC%9C%A0%EB%8B%88%ED%83%80%EB%A1%9C6.png?table=block&id=3c953279-2277-80e4-bdb9-d08e60c7c0e4&spaceId=e7653279-2277-81ad-86c9-00037a3d3339&width=2000&userId=&cache=v2",
-      title: "유니타로 사진6",
-    },
-  ];
+
 
   const handlePrevImage = () => {
     if (selectedImageIdx !== null) {
@@ -491,50 +496,12 @@ export default function UniTaro() {
             협업 사례
           </h2>
 
-          {/* Gallery Grid */}
-          <div
-            className="unitaro-gallery-grid"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
-              gap: '24px'
-            }}
-          >
-            {galleryImages.map((img, idx) => (
-              <div
-                key={idx}
-                style={{
-                  position: 'relative',
-                  paddingBottom: '100%',
-                  overflow: 'hidden',
-                  borderRadius: '2px',
-                  cursor: 'pointer',
-                  background: '#F5F5F5'
-                }}
-                onClick={() => setSelectedImageIdx(idx)}
-              >
-                <img
-                  src={img.src}
-                  alt={img.title}
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    transition: 'transform 0.3s'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'scale(1.05)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'scale(1)';
-                  }}
-                />
-              </div>
-            ))}
-          </div>
+          <UniTaroCarousel
+            images={galleryImages}
+            mobile={false}
+            previewOpen={selectedImageIdx !== null}
+            onOpen={setSelectedImageIdx}
+          />
         </div>
       </section>
 
@@ -554,9 +521,14 @@ export default function UniTaro() {
             zIndex: 1000,
             padding: '20px'
           }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="유니타로 사진 확대 보기"
           onClick={() => setSelectedImageIdx(null)}
         >
           <button
+            type="button"
+            aria-label="닫기"
             onClick={() => setSelectedImageIdx(null)}
             style={{
               position: 'absolute',
@@ -593,7 +565,7 @@ export default function UniTaro() {
 
           <img
             src={galleryImages[selectedImageIdx].src}
-            alt="Modal"
+            alt={galleryImages[selectedImageIdx].title}
             style={{
               maxWidth: '90%',
               maxHeight: '90%',
