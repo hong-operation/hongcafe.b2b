@@ -3,7 +3,7 @@ import UniTaroCarousel from "@/components/UniTaroCarousel";
 import { unitaroGalleryImages as galleryImages } from "@/lib/unitaroGallery";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { X, ChevronLeft, ChevronRight, Info } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Info, GraduationCap, BookOpen, Library, Users } from "lucide-react";
 
 import MobileUniTaro from "@/components/mobile/pages/MobileUniTaro";
 import { useIsMobile } from "@/hooks/useMobile";
@@ -299,39 +299,38 @@ export default function UniTaro() {
             }}
           >
             {[
-              { label: '01', title: '대학 타로 활동', desc: '대학 내 타로 동아리 및 학생 커뮤니티 활동' },
-              { label: '02', title: '타로 교육', desc: '타로 이론과 실습을 중심으로 하는 교육 활동' },
-              { label: '03', title: '타로 스터디', desc: '타로 학습과 리딩 경험을 공유하는 스터디 활동' },
-              { label: '04', title: '타로 모임', desc: '타로를 매개로 소통하고 교류하는 커뮤니티 활동' }
-            ].map((item) => (
-              <div
-                key={item.label}
-                style={{
-                  borderTop: '1px solid #C8A97A',
-                  padding: '22px 18px 20px',
-                  background: '#FAFAF8',
-                  minHeight: '156px'
-                }}
-              >
-                <span
+              { label: '01', icon: GraduationCap, title: '대학 타로 활동', desc: '대학 내 타로 동아리 및 학생 커뮤니티 활동' },
+              { label: '02', icon: BookOpen, title: '타로 교육', desc: '타로 이론과 실습을 중심으로 하는 교육 활동' },
+              { label: '03', icon: Library, title: '타로 스터디', desc: '타로 학습과 리딩 경험을 공유하는 스터디 활동' },
+              { label: '04', icon: Users, title: '타로 모임', desc: '타로를 매개로 소통하고 교류하는 커뮤니티 활동' }
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.label}
                   style={{
-                    display: 'block',
-                    fontSize: '10px',
-                    letterSpacing: '1.2px',
-                    color: '#C8A97A',
-                    marginBottom: '24px'
+                    boxSizing: 'border-box',
+                    border: '1px solid #E6DFD3',
+                    borderTop: '2px solid #C8A97A',
+                    padding: '24px',
+                    background: '#FAFAF8',
+                    minHeight: '180px',
+                    minWidth: 0
                   }}
                 >
-                  {item.label}
-                </span>
-                <h3 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '10px', color: '#0E0E0E' }}>
-                  {item.title}
-                </h3>
-                <p style={{ fontSize: '13px', lineHeight: 1.65, color: 'rgba(14,14,14,.58)', margin: 0 }}>
-                  {item.desc}
-                </p>
-              </div>
-            ))}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '20px' }}>
+                    <Icon size={28} strokeWidth={1.5} aria-hidden="true" style={{ color: '#A68A60', flexShrink: 0 }} />
+                    <span style={{ fontSize: '10px', letterSpacing: '1.2px', color: '#A68A60' }}>{item.label}</span>
+                  </div>
+                  <h3 style={{ fontSize: '18px', fontWeight: 600, lineHeight: 1.45, marginBottom: '10px', color: '#0E0E0E', wordBreak: 'keep-all', overflowWrap: 'break-word' }}>
+                    {item.title}
+                  </h3>
+                  <p style={{ fontSize: '14px', lineHeight: 1.65, color: '#605D57', margin: 0, wordBreak: 'keep-all', overflowWrap: 'break-word' }}>
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -405,17 +404,8 @@ export default function UniTaro() {
                   border: '1px solid rgba(14,14,14,0.1)',
                   borderRadius: '2px',
                   background: '#FFFFFF',
-                  transition: 'background 0.3s, transform 0.3s',
-                  cursor: 'pointer',
+                  cursor: 'default',
                   marginTop: '0'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = '#F5F5F5';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = '#FFFFFF';
-                  e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
                 <h3

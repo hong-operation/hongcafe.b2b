@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import UniTaroCarousel from "@/components/UniTaroCarousel";
 import { unitaroGalleryImages as gallery } from "@/lib/unitaroGallery";
-import { Info } from "lucide-react";
+import { Info, GraduationCap, BookOpen, Library, Users } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { MobileCard, MobileEyebrow, MobileLead, MobileMain, MobileSection, MobileTitle } from "../MobileUI";
@@ -17,12 +17,31 @@ export default function MobileUniTaro() {
       <MobileCard className="m-overview-card"><span className="m-small-label">PROGRAM OVERVIEW</span><h3>유니타로</h3><p>대학 동아리, 타로 교육·스터디·모임 등 커뮤니티 지원 프로그램</p><div className="m-divider" /><span className="m-small-label">TARGET</span><ul className="m-clean-list"><li>대학 타로 동아리 및 학생 커뮤니티</li><li>타로 교육 및 스터디 활동</li><li>타로 모임 및 커뮤니티</li></ul></MobileCard>
     </MobileSection>
 
-    <MobileSection><MobileEyebrow>Who We Support</MobileEyebrow><MobileTitle>유니타로가 <strong>지원하는 분야</strong></MobileTitle><MobileLead>대학, 타로 교육, 스터디, 모임 등 타로를 배우고 나누는 다양한 활동과 함께합니다.</MobileLead><div className="m-stack">{[
-      ["01", "대학 타로 활동", "대학 내 타로 동아리 및 학생 커뮤니티 활동"],
-      ["02", "타로 교육", "타로 이론과 실습을 중심으로 하는 교육 활동"],
-      ["03", "타로 스터디", "타로 학습과 리딩 경험을 공유하는 스터디 활동"],
-      ["04", "타로 모임", "타로를 매개로 소통하고 교류하는 커뮤니티 활동"],
-    ].map(([num,title,desc]) => <MobileCard key={num}><span className="m-small-label">{num}</span><h3>{title}</h3><p className="m-card-desc">{desc}</p></MobileCard>)}</div></MobileSection>
+    <MobileSection>
+      <MobileEyebrow>Who We Support</MobileEyebrow>
+      <MobileTitle>유니타로가 <strong>지원하는 분야</strong></MobileTitle>
+      <MobileLead>대학, 타로 교육, 스터디, 모임 등 타로를 배우고 나누는 다양한 활동과 함께합니다.</MobileLead>
+      <div className="m-stack">
+        {[
+          { icon: GraduationCap, title: "대학 타로 활동", desc: "대학 내 타로 동아리 및 학생 커뮤니티 활동" },
+          { icon: BookOpen, title: "타로 교육", desc: "타로 이론과 실습을 중심으로 하는 교육 활동" },
+          { icon: Library, title: "타로 스터디", desc: "타로 학습과 리딩 경험을 공유하는 스터디 활동" },
+          { icon: Users, title: "타로 모임", desc: "타로를 매개로 소통하고 교류하는 커뮤니티 활동" },
+        ].map(({ icon: Icon, title, desc }) => (
+          <div key={title} className="m-card" style={{ background: '#FAFAF8', border: '1px solid #E6DFD3', cursor: 'default' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
+              <span aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '44px', height: '44px', flexShrink: 0, background: '#F1EDE5', borderRadius: '3px', color: '#A68A60' }}>
+                <Icon size={24} strokeWidth={1.5} />
+              </span>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <h3 style={{ margin: '0 0 5px', fontSize: '16px', lineHeight: 1.45 }}>{title}</h3>
+                <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.7, color: '#605D57', wordBreak: 'keep-all', overflowWrap: 'break-word' }}>{desc}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </MobileSection>
 
     <MobileSection tone="soft"><MobileEyebrow>What We Provide</MobileEyebrow><MobileTitle>유니타로가 <strong>제공하는 것</strong></MobileTitle><div className="m-stack">{[["👤","담당 매니저의 1:1 관리","담당 매니저와의 지속적인 소통을 통해 원활한 활동을 지원합니다."],["📦","운세 활동 물품 지원","활동 목적과 특성에 맞는 다양한 운세 관련 물품을 지원합니다."],["📋","활동 콘텐츠 및 운영 방향 지원","지속적이고 안정적인 활동을 위해 콘텐츠 기획 및 운영 방향을 함께 고민합니다."]].map(([icon,title,desc])=><MobileCard className="m-inline-card" key={title}><span className="m-icon" aria-hidden="true">{icon}</span><div style={{ minWidth: 0, overflowWrap: 'break-word' }}><h3>{title}</h3><p>{desc}</p></div></MobileCard>)}</div>
       <aside
